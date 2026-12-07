@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Offline-100%25-22c55e?style=for-the-badge" alt="100% Offline" />
   <img src="https://img.shields.io/badge/Privacy-Zero%20Tracking-f97316?style=for-the-badge" alt="Zero Tracking" />
   <img src="https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge" alt="MIT License" />
+  <a href="https://buymeacoffee.com/oval"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=0f172a" alt="Buy Me a Coffee" /></a>
 </p>
 
 ---
@@ -94,6 +95,10 @@ hole-web/
 Read the official OvalStudio Privacy Policy: **[ovalstudio.github.io/privacy-policy](https://ovalstudio.github.io/privacy-policy)**
 
 ---
+
+<p align="center">
+  Enjoying <strong>HOLE.WEB</strong>? <a href="https://buymeacoffee.com/oval"><strong>☕ Buy OvalStudio a Coffee</strong></a>
+</p>
 
 <p align="center">
   Built with craft by <a href="https://github.com/OvalStudio"><strong>OvalStudio</strong></a> · Licensed under the <a href="LICENSE">MIT License</a>
