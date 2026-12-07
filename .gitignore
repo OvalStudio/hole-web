@@ -1,0 +1,6 @@
+# Local launch assets, promo tiles, launch videos & CWS packages (kept local only)
+assets/
+*.zip
+*.mp4
+.DS_Store
+Thumbs.db
