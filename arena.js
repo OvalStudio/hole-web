@@ -903,8 +903,8 @@
 
   function drawExtrudedBox(x1, y1, x2, y2, tx1, ty1, tx2, ty2, sideCol, darkCol, topCol, winCol, cols, rows) {
     // Bottom visible facade
-    if (ty2 < y2 || true) {
-      if (ty2 < y2) drawFacadeQuad(x1, y2, x2, y2, tx2, ty2, tx1, ty2, sideCol, winCol, cols, rows);
+    if (ty2 < y2) {
+      drawFacadeQuad(x1, y2, x2, y2, tx2, ty2, tx1, ty2, sideCol, winCol, cols, rows);
     }
     if (ty1 > y1) {
       drawFacadeQuad(x1, y1, x2, y1, tx2, ty1, tx1, ty1, sideCol, winCol, cols, rows);

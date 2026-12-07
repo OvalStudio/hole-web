@@ -165,7 +165,7 @@
   const floatTexts = [];
   const tethers = [];
 
-  const IGNORED_TAGS = new Set(['HTML', 'BODY', 'HEAD', 'SCRIPT', 'STYLE', 'LINK', 'META', 'NOSCRIPT', 'BR', 'HR', 'OPTION']);
+  const IGNORED_TAGS = new Set(['HTML', 'BODY', 'HEAD', 'SCRIPT', 'STYLE', 'LINK', 'META', 'NOSCRIPT', 'BR', 'HR', 'OPTION', 'IFRAME', 'OBJECT', 'EMBED']);
 
   function refreshCandidates() {
     const list = [];
