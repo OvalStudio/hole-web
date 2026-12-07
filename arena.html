@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOLE.WEB — City Devourer</title>
+  <link rel="stylesheet" href="arena.css" />
+</head>
+<body>
+  <canvas id="arena-canvas"></canvas>
+
+  <!-- Live In-Game Minimal Arcade HUD -->
+  <div id="hud" class="hud hidden">
+    <!-- Top Left: Score, Tier & Boost -->
+    <div class="hud-tl">
+      <div class="hud-card score-box">
+        <div class="hud-k">SCORE</div>
+        <div id="hud-score" class="hud-v">0</div>
+      </div>
+      <div class="hud-card tier-box">
+        <div class="tier-top">
+          <span id="hud-tier-name" class="tier-name">LVL 1 · STREET</span>
+          <span id="hud-size" class="tier-size">3.2m</span>
+        </div>
+        <div class="tier-bar"><div id="hud-tier-fill" class="tier-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Top Center: Timer + Dynamic Alerts -->
+    <div class="hud-tc">
+      <div id="hud-timer" class="timer-pill">02:00</div>
+      <div id="hud-banner" class="alert-pill hidden">LEVEL UP! CARS UNLOCKED</div>
+    </div>
+
+    <!-- Top Right: Compact Rankings + Audio/Menu -->
+    <div class="hud-tr">
+      <div class="lb-card">
+        <div class="lb-head">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5z" fill="#f59e0b"/><rect x="5" y="18" width="14" height="2.5" rx="1.2" fill="#f59e0b"/></svg>
+          <span>LEADERBOARD</span>
+        </div>
+        <ol id="lb-list" class="lb-list"></ol>
+      </div>
+      <div class="hud-icon-row">
+        <button id="btn-mute" class="circle-btn" title="Sound">
+          <svg id="ico-sound-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+          <svg id="ico-sound-off" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+        <button id="btn-menu" class="circle-btn" title="Main Menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Left: Live City Radar Minimap -->
+    <div class="hud-bl">
+      <div class="radar-wrap">
+        <canvas id="radar-canvas" width="132" height="132"></canvas>
+        <div class="radar-legend">
+          <span class="leg"><i class="dot you"></i>You</span>
+          <span class="leg"><i class="dot prey"></i>Prey</span>
+          <span class="leg"><i class="dot crate"></i>Frenzy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Center: Boost Meter + First-Run Micro Hint -->
+    <div class="hud-bc">
+      <div id="first-run-tip" class="micro-tip">
+        <span>Move mouse over <strong>cones &amp; pedestrians</strong> to grow fast</span>
+      </div>
+      <div class="boost-capsule">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#fb923c"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <div class="boost-track"><div id="hud-boost-bar" class="boost-fill"></div></div>
+        <span class="boost-key">HOLD CLICK / SPACE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Bleed Animated Title & Onboarding Screen (No Sloppy Generic Modal!) -->
+  <div id="overlay-start" class="title-screen">
+    <div class="title-scrim"></div>
+    <div class="title-layout">
+      <!-- Bespoke Studio Logo -->
+      <div class="wordmark-wrap">
+        <img src="logo.svg" alt="HOLE.WEB" class="hero-logo-img" />
+        <p class="tagline">DEVOUR THE CITY · OUTGROW EVERY RIVAL</p>
+      </div>
+
+      <!-- Visual 3-Step Onboarding Strip -->
+      <div class="onboard-strip">
+        <div class="ob-step">
+          <div class="ob-icon ob-1">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6.5 1.5L9 20 5 3z" fill="#38bdf8"/></svg>
+          </div>
+          <div class="ob-copy">
+            <strong>1. GLIDE</strong>
+            <span>Mouse or WASD to steer</span>
+          </div>
+        </div>
+        <div class="ob-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="ob-step">
+          <div class="ob-icon ob-2">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#0f172a" stroke="#f97316" stroke-width="2.6"/><circle cx="12" cy="12" r="4.5" fill="#fb923c" opacity="0.45"/></svg>
+          </div>
+          <div class="ob-copy">
+            <strong>2. GROW</strong>
+            <span>Cones → Cars → Towers</span>
+          </div>
+        </div>
+        <div class="ob-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="ob-step">
+          <div class="ob-icon ob-3">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 17L3 7l5.5 4L12 5l3.5 6L21 7l-2 10H5z" fill="#facc15" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ob-copy">
+            <strong>3. DOMINATE</strong>
+            <span>Swallow rival holes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactile Skin Selector -->
+      <div class="skin-dock">
+        <span class="dock-label">VOID SKIN</span>
+        <div id="skin-picker" class="skin-picker"></div>
+      </div>
+
+      <!-- Chunky Tactile 3D Arcade Play Buttons -->
+      <div class="cta-row">
+        <button id="btn-play-timed" class="arcade-btn btn-orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>
+            <strong>PLAY 2-MIN MATCH</strong>
+            <small>Compete vs 6 AI Rivals</small>
+          </span>
+        </button>
+        <button id="btn-play-sandbox" class="arcade-btn btn-sky">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
+          <span>
+            <strong>ENDLESS SANDBOX</strong>
+            <small>No timer · Infinite growth</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="record-pill">
+        <span>PERSONAL BEST</span>
+        <strong id="start-best">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Match Summary Podium -->
+  <div id="overlay-end" class="title-screen hidden">
+    <div class="title-scrim"></div>
+    <div class="podium-card">
+      <div class="podium-crown">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M4 17L2 7l6 4.5L12 4l4 7.5L22 7l-2 10H4z" fill="#facc15" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+      <div id="end-badge" class="podium-sub">MATCH COMPLETE</div>
+      <h2 id="end-rank" class="podium-title">#1 CITY ANNIHILATOR</h2>
+
+      <div class="podium-stats">
+        <div class="p-stat"><span>SCORE</span><strong id="end-score">0</strong></div>
+        <div class="p-stat"><span>SWALLOWED</span><strong id="end-eaten">0</strong></div>
+        <div class="p-stat"><span>MAX WIDTH</span><strong id="end-size">0m</strong></div>
+      </div>
+
+      <div class="cta-row">
+        <button id="btn-play-again" class="arcade-btn btn-orange">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span><strong>PLAY AGAIN</strong></span>
+        </button>
+        <button id="btn-back-menu" class="arcade-btn btn-cream">
+          <span><strong>CHANGE MODE</strong></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="arena.js"></script>
+</body>
+</html>

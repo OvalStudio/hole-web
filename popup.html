@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HOLE.WEB</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <img src="icons/icon128.png" alt="HOLE.WEB" class="popup-icon" />
+      <div class="brand-copy">
+        <img src="logo.svg" alt="HOLE.WEB" class="popup-logo" />
+        <div class="sub">BROWSER BLACK HOLE ARCADE</div>
+      </div>
+    </div>
+
+    <p class="lead">Unleash a black hole on <strong>any live webpage</strong>, or devour a sunlit 3D city against 6 AI rivals.</p>
+
+    <div class="btn-stack">
+      <button id="btn-eat-page" class="arcade-btn btn-orange">
+        <span class="ico-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#0f172a" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.5" stroke="#fb923c" stroke-width="2"/></svg>
+        </span>
+        <span class="copy">
+          <strong>SWALLOW THIS WEBPAGE</strong>
+          <small>Eat buttons, images &amp; text right here</small>
+        </span>
+      </button>
+
+      <button id="btn-city-arena" class="arcade-btn btn-sky">
+        <span class="ico-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="10" width="6" height="11" fill="#fff"/><rect x="9" y="4" width="6" height="17" fill="#fef08a"/><rect x="15" y="8" width="6" height="13" fill="#bae6fd"/></svg>
+        </span>
+        <span class="copy">
+          <strong>PLAY 3D CITY ARENA</strong>
+          <small>Full-screen match vs 6 AI rivals</small>
+        </span>
+      </button>
+    </div>
+
+    <div id="status-msg" class="notice hidden"></div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <span>WEB ITEMS EATEN</span>
+        <strong id="stat-web">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>ARENA BEST</span>
+        <strong id="stat-arena">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

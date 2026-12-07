@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "HOLE.WEB — Swallow Any Website & City Arena",
+  "short_name": "HOLE.WEB",
+  "version": "1.0.0",
+  "description": "Unleash an interactive Black Hole that literally devours ANY live webpage—or play the full-screen 3D-style Hole.io City Arena right in your browser!",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Unleash HOLE.WEB",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
