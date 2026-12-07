@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "HOLE.WEB — Swallow Any Website & City Arena",
+  "name": "HOLE.WEB — Swallow Any Website & 3D City Arena",
   "short_name": "HOLE.WEB",
   "version": "1.0.0",
-  "description": "Unleash an interactive Black Hole that literally devours ANY live webpage—or play the full-screen 3D-style Hole.io City Arena right in your browser!",
+  "description": "Unleash an interactive Black Hole that devours any live webpage—or play the full-screen 3D City Arena right in your browser!",
   "permissions": [
     "activeTab",
     "scripting",
